@@ -16,25 +16,25 @@
 
 laws:
   - name: "Lietuvos Respublikos Konstitucija"
-    doc_id: "TdmT_placeholder_konstitucija"
-    note: "Pakeičiama retai, bet stebima dėl pataisų."
+    doc_id: "TAIS.1890"
+    note: "Priimta 1992-10-25, galioja nuo 1992-11-02. Pakeičiama retai, bet stebima dėl pataisų."
 
   - name: "Darbo kodeksas (DK)"
-    doc_id: "TdmT_placeholder_dk"
-    note: "Keičiasi dažnai – darbo santykių reguliavimas."
+    doc_id: "10c6bfd07bd511e6a0f68fd135e6f40c"
+    note: "Priimtas 2016-09-14, galioja nuo 2017-07-01. Keičiasi dažnai – darbo santykių reguliavimas."
 
   - name: "Civilinis kodeksas (CK)"
-    doc_id: "TdmT_placeholder_ck"
-    note: "Pagrindinis civilinės teisės aktas."
+    doc_id: "TAIS.245495"
+    note: "Priimtas 2000-07-18, galioja nuo 2001-07-01. Pagrindinis civilinės teisės aktas."
 
   - name: "Baudžiamasis kodeksas (BK)"
-    doc_id: "TdmT_placeholder_bk"
-    note: "Nusikalstamų veikų reguliavimas."
+    doc_id: "TAIS.111555"
+    note: "Priimtas 2000-09-26, galioja nuo 2003-05-01. Nusikalstamų veikų reguliavimas."
 
   - name: "Civilinio proceso kodeksas (CPK)"
-    doc_id: "TdmT_placeholder_cpk"
-    note: "Civilinių bylų procesas."
+    doc_id: "TAIS.162435"
+    note: "Priimtas 2002-02-28, galioja nuo 2003-01-01. Civilinių bylų procesas."
 
   - name: "Baudžiamojo proceso kodeksas (BPK)"
-    doc_id: "TdmT_placeholder_bpk"
-    note: "Baudžiamųjų bylų procesas."
+    doc_id: "TAIS.163482"
+    note: "Priimtas 2002-03-14, galioja nuo 2003-05-01. Baudžiamųjų bylų procesas."
