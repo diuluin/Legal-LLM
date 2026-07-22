@@ -1,0 +1,22 @@
+# LoRA / QLoRA konfigūracija.
+# Naudojama pretrain.yaml ir sft.yaml per `lora:` skiltį arba atskirai.
+
+# LoRA rangas: didesnis = daugiau parametrų, geresnis prisitaikymas, daugiau VRAM.
+r: 16
+# Alpha (mastelio koeficientas), įprastai 2x rango.
+lora_alpha: 32
+# Dropout LoRA sluoksniams.
+lora_dropout: 0.05
+# Bias treniravimas: none | all | lora_only.
+bias: none
+# LLaMA architektūros tiksliniai moduliai.
+target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+# Ar naudoti gradient checkpointing su k-bit treniravimu (QLoRA).
+gradient_checkpointing: true

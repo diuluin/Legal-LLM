@@ -1,0 +1,40 @@
+PASLAUGŲ TEIKIMO SUTARTIS Nr. {{ sutarties_nr }}
+
+{{ sudarymo_vieta }}, {{ data }}
+
+{{ salis1 }} (toliau – Užsakovas), atstovaujama {{ salis1_atstovas }}, veikiančio (-ios) pagal {{ salis1_pagrindas }},
+ir
+{{ salis2 }} (toliau – Vykdytojas), atstovaujama {{ salis2_atstovas }}, veikiančio (-ios) pagal {{ salis2_pagrindas }},
+toliau kartu vadinamos Šalimis, o kiekviena atskirai – Šalimi, sudarė šią sutartį (toliau – Sutartis):
+
+1. SUTARTIES DALYKAS
+1.1. Vykdytojas įsipareigoja Užsakovui suteikti šias paslaugas: {{ paslaugu_apibudinimas }}.
+1.2. Užsakovas įsipareigoja priimti tinkamai suteiktas paslaugas ir už jas sumokėti Sutartyje nustatyta tvarka.
+
+2. SUTARTIES KAINA IR ATSISKAITYMO TVARKA
+2.1. Bendra Sutarties kaina yra {{ suma }} (su PVM).
+2.2. Užsakovas sumoka Vykdytojui per {{ apmokejimo_terminas }} nuo sąskaitos faktūros gavimo dienos.
+2.3. Mokėjimai atliekami banko pavedimu į Vykdytojo nurodytą sąskaitą.
+
+3. ŠALIŲ TEISĖS IR PAREIGOS
+3.1. Vykdytojas įsipareigoja paslaugas teikti kokybiškai, laikydamasis teisės aktų reikalavimų.
+3.2. Užsakovas įsipareigoja laiku pateikti Vykdytojui paslaugoms teikti reikalingą informaciją.
+
+4. ATSAKOMYBĖ
+4.1. Už Sutarties netinkamą vykdymą Šalys atsako Lietuvos Respublikos civilinio kodekso nustatyta tvarka.
+4.2. Už pavėluotą apmokėjimą Užsakovas moka {{ delspinigiai }} dydžio delspinigius už kiekvieną pradelstą dieną.
+
+5. SUTARTIES GALIOJIMAS IR NUTRAUKIMAS
+5.1. Sutartis įsigalioja nuo jos pasirašymo dienos ir galioja iki {{ galiojimo_pabaiga }}.
+5.2. Sutartis gali būti nutraukta Šalių susitarimu arba teisės aktų nustatytais pagrindais.
+
+6. BAIGIAMOSIOS NUOSTATOS
+6.1. Ginčai sprendžiami derybų keliu, o nesusitarus – Lietuvos Respublikos teismuose pagal Vykdytojo buveinės vietą.
+6.2. Sutartis sudaryta dviem vienodą juridinę galią turinčiais egzemplioriais, po vieną kiekvienai Šaliai.
+
+ŠALIŲ REKVIZITAI IR PARAŠAI
+
+Užsakovas:                                  Vykdytojas:
+{{ salis1 }}                                {{ salis2 }}
+_______________________                     _______________________
+(parašas)                                   (parašas)

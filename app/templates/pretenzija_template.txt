@@ -1,0 +1,31 @@
+{{ siuntejas }}
+{{ siuntejo_adresas }}
+
+{{ gavejas }}
+{{ gavejo_adresas }}
+
+{{ sudarymo_vieta }}, {{ data }}
+
+PRETENZIJA DĖL PRIEVOLĖS ĮVYKDYMO
+
+Gerbiamas (-a) {{ gavejas }},
+
+Informuojame, kad pagal {{ pagrindas }} Jūs turite neįvykdytą piniginę prievolę {{ siuntejas }} atžvilgiu.
+
+Skolos suma – {{ suma }}. Mokėjimo terminas suėjo {{ termino_data }}, tačiau iki šios dienos prievolė nėra įvykdyta.
+
+Vadovaudamiesi Lietuvos Respublikos civilinio kodekso nuostatomis, reikalaujame ne vėliau kaip per {{ atsakymo_terminas }} nuo šios pretenzijos gavimo dienos:
+1. Sumokėti pagrindinę skolos sumą {{ suma }};
+2. Sumokėti {{ delspinigiai }} dydžio delspinigius už pradelstą laikotarpį.
+
+Lėšas prašome pervesti į sąskaitą: {{ saskaita }}.
+
+Jeigu per nurodytą terminą prievolė nebus įvykdyta, būsime priversti kreiptis į teismą dėl skolos, delspinigių, palūkanų ir bylinėjimosi išlaidų priteisimo.
+
+Ši pretenzija laikytina ikiteismine ginčo sprendimo priemone.
+
+Pagarbiai,
+{{ siuntejas }}
+{{ siuntejo_atstovas }}
+_______________________
+(parašas)

@@ -6,8 +6,20 @@ __pycache__/
 .env
 .venv/
 .ipynb_checkpoints/
-artifacts/
 outputs/
 models/
 faiss.index
 chroma_db/
+
+# Artefaktai ignoruojami, bet paliekame katalogų struktūrą (.gitkeep).
+artifacts/*
+!artifacts/.gitkeep
+!artifacts/rag/
+artifacts/rag/*
+!artifacts/rag/.gitkeep
+
+# Sugeneruoti duomenys (paliekame .gitkeep ir pradinius pavyzdžius).
+data/cleaned/*
+!data/cleaned/.gitkeep
+data/tokens/*
+!data/tokens/.gitkeep

@@ -1,0 +1,38 @@
+{{ teismas }}
+
+Ieškovas: {{ ieskovas }}, {{ ieskovo_asmens_kodas }}
+Adresas: {{ ieskovo_adresas }}
+El. paštas: {{ ieskovo_el_pastas }}, tel.: {{ ieskovo_telefonas }}
+
+Atsakovas: {{ atsakovas }}, {{ atsakovo_asmens_kodas }}
+Adresas: {{ atsakovo_adresas }}
+
+Ieškinio suma: {{ suma }}
+
+{{ sudarymo_vieta }}, {{ data }}
+
+IEŠKINYS DĖL {{ dalykas }}
+
+1. FAKTINĖS APLINKYBĖS
+{{ faktines_aplinkybes }}
+
+2. IEŠKINIO TEISINIS PAGRINDAS
+Vadovaujantis Lietuvos Respublikos civilinio kodekso nuostatomis bei Lietuvos Respublikos civilinio proceso kodeksu, atsakovas privalo įvykdyti prisiimtus įsipareigojimus. {{ teisinis_pagrindas }}
+
+3. ĮRODYMAI
+Ieškinio reikalavimus pagrindžia šie įrodymai:
+{{ irodymai }}
+
+4. IEŠKINIO REIKALAVIMAI
+Atsižvelgdamas į tai, kas išdėstyta, ir vadovaudamasis LR CK bei LR CPK, PRAŠAU teismo:
+1. Priteisti iš atsakovo {{ atsakovas }} ieškovo {{ ieskovas }} naudai {{ suma }} sumą;
+2. Priteisti iš atsakovo {{ palukanos }} dydžio metines palūkanas nuo bylos iškėlimo teisme iki teismo sprendimo visiško įvykdymo;
+3. Priteisti iš atsakovo visas ieškovo patirtas bylinėjimosi išlaidas.
+
+PRIEDAI:
+{{ priedai }}
+
+{{ ieskovas }}
+{{ ieskovo_atstovas }}
+_______________________
+(parašas)

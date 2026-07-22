@@ -1,6 +1,48 @@
-model_name: meta-llama/Llama-3.1-70B
+# Prižiūrimo fine-tuning (SFT) konfigūracija.
+# Numatytas QLoRA (load_in_4bit: true), tinka net 70B modeliui su ribotu VRAM.
+model_name: meta-llama/Llama-3.1-8B-Instruct
 output_dir: artifacts/sft
+
+# SFT duomenų šaltiniai (failai ir katalogai).
+data_sources:
+  - data/raw/sft_examples.jsonl
+  - data/raw/sft
+
+# Treniravimo hiperparametrai.
 per_device_train_batch_size: 1
 gradient_accumulation_steps: 8
-learning_rate: 0.00002
-num_train_epochs: 1
+learning_rate: 0.0002
+num_train_epochs: 3
+warmup_ratio: 0.03
+lr_scheduler_type: cosine
+logging_steps: 10
+save_steps: 100
+save_total_limit: 2
+max_seq_length: 2048
+
+# Vertinimas (evaluation).
+eval_ratio: 0.1
+eval_steps: 50
+
+# Optimizacijos.
+use_lora: true
+load_in_4bit: true       # QLoRA
+gradient_checkpointing: true
+bf16: true
+torch_dtype: bfloat16
+packing: false
+
+# LoRA parametrai (žr. configs/lora.yaml).
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: none
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj

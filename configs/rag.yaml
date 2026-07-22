@@ -1,5 +1,9 @@
-embedding_model: sentence-transformers/all-MiniLM-L6-v2
+# RAG (retrieval-augmented generation) konfigūracija.
+# Daugiakalbis įterpinių modelis, gerai veikiantis su lietuvių kalba.
+embedding_model: intfloat/multilingual-e5-base
+# Alternatyva geresnei kokybei (didesnis): BAAI/bge-m3
 index_path: artifacts/rag/index.faiss
-document_path: data/cleaned
+document_path: data/tokens
 chunk_size: 1200
 overlap: 200
+top_k: 4

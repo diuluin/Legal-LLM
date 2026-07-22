@@ -1,0 +1,35 @@
+services:
+  api:
+    build: .
+    container_name: legal-llm-api
+    ports:
+      - "8000:8000"
+    environment:
+      # Hugging Face prieigos raktas (LLaMA modeliams reikia sutikimo).
+      - HF_TOKEN=${HF_TOKEN}
+      - HUGGING_FACE_HUB_TOKEN=${HF_TOKEN}
+      # RAG / modelio nustatymai.
+      - RAG_INDEX_PATH=artifacts/rag/index.faiss
+      - RAG_DATA_DIR=data/tokens
+      - EMBEDDING_MODEL=intfloat/multilingual-e5-base
+      - LLM_MODEL_NAME=meta-llama/Llama-3.1-8B-Instruct
+      - USE_RAG=true
+      - LOAD_IN_4BIT=false
+      - PYTHONPATH=/app
+    volumes:
+      # Duomenys, artefaktai ir modelių kešas persistuojami tarp paleidimų.
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+      - hf_cache:/root/.cache/huggingface
+    restart: unless-stopped
+    # Jei turite NVIDIA GPU, atkomentuokite:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+volumes:
+  hf_cache:

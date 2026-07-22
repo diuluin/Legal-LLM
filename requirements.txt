@@ -1,13 +1,41 @@
+# --- Bazinės ML / LLM priklausomybės ---
 transformers>=4.44.0
 torch>=2.3.0
 datasets>=2.18.0
 accelerate>=0.33.0
 peft>=0.12.0
 trl>=0.10.0
+
+# --- Kvantavimas (QLoRA / 4-bit) ---
+bitsandbytes>=0.43.0
+
+# --- RAG ---
 sentence-transformers>=3.0.0
 faiss-cpu>=1.8.0
+
+# --- API ---
 fastapi>=0.111.0
 uvicorn>=0.30.0
 pydantic>=2.7.0
+
+# --- Preprocessing / OCR ---
+pdfplumber>=0.11.0
+pytesseract>=0.3.10
+pdf2image>=1.17.0
+Pillow>=10.0.0
+python-docx>=1.1.0
+langdetect>=1.0.9
+
+# --- Dokumentų generavimas ---
+jinja2>=3.1.0
+
+# --- Duomenų atsisiuntimas ---
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+
+# --- Bendra ---
 pyyaml>=6.0.0
 numpy>=1.26.0
+
+# --- Neprivaloma (didelio masto treniravimui) ---
+# deepspeed>=0.14.0
