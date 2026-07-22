@@ -23,3 +23,4 @@ data/cleaned/*
 !data/cleaned/.gitkeep
 data/tokens/*
 !data/tokens/.gitkeep
+.abacus.donotdelete
