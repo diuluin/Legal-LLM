@@ -1,0 +1,5 @@
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+index_path: artifacts/rag/index.faiss
+document_path: data/cleaned
+chunk_size: 1200
+overlap: 200
