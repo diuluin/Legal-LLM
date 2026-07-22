@@ -1,0 +1,40 @@
+# Stebimų teisės aktų sąrašas automatiniam atnaujinimui.
+#
+# Kiekvienas aktas turi:
+#   name    – žmogui suprantamas pavadinimas
+#   doc_id  – e-seimas / TAR (Teisės aktų registras) TAD identifikatorius
+#   note    – laisvas komentaras (neprivaloma)
+#
+# SVARBU: žemiau esantys doc_id yra PAVYZDINIAI (placeholder). Prieš naudojant
+# įrašykite tikrus TAD ID iš https://e-seimas.lrs.lt — atsidarykite akto puslapį
+# ir nusikopijuokite ID iš URL dalies ".../TAD/<ID>". Aktualią (galiojančią)
+# redakciją e-seimas paprastai rodo automatiškai.
+#
+# Atnaujinimo konvejeris (scripts/update_pipeline.py) kiekvieną kartą atsisiunčia
+# šiuos aktus, palygina turinio hash su ankstesniu ir, jei bent vienas pasikeitė,
+# automatiškai perindeksuoja RAG bazę.
+
+laws:
+  - name: "Lietuvos Respublikos Konstitucija"
+    doc_id: "TdmT_placeholder_konstitucija"
+    note: "Pakeičiama retai, bet stebima dėl pataisų."
+
+  - name: "Darbo kodeksas (DK)"
+    doc_id: "TdmT_placeholder_dk"
+    note: "Keičiasi dažnai – darbo santykių reguliavimas."
+
+  - name: "Civilinis kodeksas (CK)"
+    doc_id: "TdmT_placeholder_ck"
+    note: "Pagrindinis civilinės teisės aktas."
+
+  - name: "Baudžiamasis kodeksas (BK)"
+    doc_id: "TdmT_placeholder_bk"
+    note: "Nusikalstamų veikų reguliavimas."
+
+  - name: "Civilinio proceso kodeksas (CPK)"
+    doc_id: "TdmT_placeholder_cpk"
+    note: "Civilinių bylų procesas."
+
+  - name: "Baudžiamojo proceso kodeksas (BPK)"
+    doc_id: "TdmT_placeholder_bpk"
+    note: "Baudžiamųjų bylų procesas."

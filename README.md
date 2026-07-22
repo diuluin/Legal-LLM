@@ -88,6 +88,22 @@ make docker-up             # arba: docker compose up --build
 - `POST /search` – tik RAG paieška (be LLM).
 - `POST /document` – teisinio dokumento generavimas (`doc_type`: `sutartis|pretenzija|ieskinys`).
 
+## Atnaujinimas (kad sistema visada būtų „up-to-date")
+
+Teisės aktai keičiasi dažnai. Sistema paremta dviejų sluoksnių principu:
+**modelis** (kalba, mąstymas — keičiamas retai) ir **RAG bazė** (konkretūs
+įstatymų tekstai — atnaujinama kasdien). Pasikeitus aktui, modelio liesti
+nereikia — užtenka perindeksuoti RAG bazę.
+
+```bash
+make update           # atsisiunčia aktus ir, jei pasikeitė, perindeksuoja RAG
+make update-check     # tik patikrina, ar pasikeitė aktai
+```
+
+Stebimų aktų sąrašą redaguokite faile `configs/law_sources.yaml` (įrašykite
+tikrus e-seimas TAD ID). Automatinį (kasdienį) atnaujinimą galima suplanuoti per
+`cron`. Išsamiau: [docs/updating.md](docs/updating.md).
+
 ## Pastabos
 - Tai pradinė (starter) realizacija – pritaikykite ją su savo teisiniais duomenimis.
 - Prieš naudojimą produkcijoje peržiūrėkite [docs/safety.md](docs/safety.md).
