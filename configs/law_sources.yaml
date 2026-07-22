@@ -1,40 +1,108 @@
-# Stebimų teisės aktų sąrašas automatiniam atnaujinimui.
+# Stebimų Lietuvos teisės aktų sąrašas.
+#
+# Naudojamas dviem tikslais:
+#   1. scripts/download_laws.py --config configs/law_sources.yaml
+#      (masinis pradinis atsisiuntimas į data/raw/law/)
+#   2. scripts/update_pipeline.py
+#      (kasdienė patikra: jei aktas pasikeitė -> RAG re-index)
 #
 # Kiekvienas aktas turi:
 #   name    – žmogui suprantamas pavadinimas
-#   doc_id  – e-seimas / TAR (Teisės aktų registras) TAD identifikatorius
-#   note    – laisvas komentaras (neprivaloma)
+#   doc_id  – e-seimas TAD identifikatorius (iš URL .../TAD/<ID>)
+#   note    – laisvas komentaras
 #
-# SVARBU: žemiau esantys doc_id yra PAVYZDINIAI (placeholder). Prieš naudojant
-# įrašykite tikrus TAD ID iš https://e-seimas.lrs.lt — atsidarykite akto puslapį
-# ir nusikopijuokite ID iš URL dalies ".../TAD/<ID>". Aktualią (galiojančią)
-# redakciją e-seimas paprastai rodo automatiškai.
-#
-# Atnaujinimo konvejeris (scripts/update_pipeline.py) kiekvieną kartą atsisiunčia
-# šiuos aktus, palygina turinio hash su ankstesniu ir, jei bent vienas pasikeitė,
-# automatiškai perindeksuoja RAG bazę.
+# TEKSTAS imamas iš švaraus endpoint'o:
+#   https://e-seimas.lrs.lt/rs/legalact/TAD/<doc_id>/
+# Kur aktas turėjo esminę naują redakciją (pvz. ABTĮ 2016, JANĮ 2019), doc_id
+# nurodo tos redakcijos dokumentą, kad tekstas būtų kuo aktualesnis.
 
 laws:
+  # --- Kodeksai (pagrindiniai) ---
   - name: "Lietuvos Respublikos Konstitucija"
     doc_id: "TAIS.1890"
-    note: "Priimta 1992-10-25, galioja nuo 1992-11-02. Pakeičiama retai, bet stebima dėl pataisų."
-
-  - name: "Darbo kodeksas (DK)"
-    doc_id: "10c6bfd07bd511e6a0f68fd135e6f40c"
-    note: "Priimtas 2016-09-14, galioja nuo 2017-07-01. Keičiasi dažnai – darbo santykių reguliavimas."
+    note: "Aukščiausios galios aktas."
 
   - name: "Civilinis kodeksas (CK)"
     doc_id: "TAIS.245495"
-    note: "Priimtas 2000-07-18, galioja nuo 2001-07-01. Pagrindinis civilinės teisės aktas."
-
-  - name: "Baudžiamasis kodeksas (BK)"
-    doc_id: "TAIS.111555"
-    note: "Priimtas 2000-09-26, galioja nuo 2003-05-01. Nusikalstamų veikų reguliavimas."
+    note: "Pagrindinis civilinės teisės aktas."
 
   - name: "Civilinio proceso kodeksas (CPK)"
     doc_id: "TAIS.162435"
-    note: "Priimtas 2002-02-28, galioja nuo 2003-01-01. Civilinių bylų procesas."
+    note: "Civilinių bylų procesas."
+
+  - name: "Baudžiamasis kodeksas (BK)"
+    doc_id: "TAIS.111555"
+    note: "Nusikalstamų veikų reguliavimas."
 
   - name: "Baudžiamojo proceso kodeksas (BPK)"
     doc_id: "TAIS.163482"
-    note: "Priimtas 2002-03-14, galioja nuo 2003-05-01. Baudžiamųjų bylų procesas."
+    note: "Baudžiamųjų bylų procesas."
+
+  - name: "Darbo kodeksas (DK)"
+    doc_id: "10c6bfd07bd511e6a0f68fd135e6f40c"
+    note: "Darbo santykių reguliavimas (2017)."
+
+  - name: "Administracinių nusižengimų kodeksas (ANK)"
+    doc_id: "b8d908c0215b11e58a4198cd62929b7a"
+    note: "Administracinė atsakomybė (2016)."
+
+  # --- Procesas / teisenos ---
+  - name: "Administracinių bylų teisenos įstatymas (ABTĮ)"
+    doc_id: "644d09622e1511e6a222b0cd86c2adfc"
+    note: "Nauja redakcija (2016), administracinis procesas."
+
+  # --- Mokesčiai ---
+  - name: "Mokesčių administravimo įstatymas (MAĮ)"
+    doc_id: "TAIS.231855"
+    note: "Mokesčių administravimo pagrindai."
+
+  - name: "Pridėtinės vertės mokesčio įstatymas (PVMĮ)"
+    doc_id: "TAIS.163423"
+    note: "PVM."
+
+  - name: "Gyventojų pajamų mokesčio įstatymas (GPMĮ)"
+    doc_id: "TAIS.171369"
+    note: "Gyventojų pajamų mokestis."
+
+  - name: "Pelno mokesčio įstatymas (PMĮ)"
+    doc_id: "TAIS.157066"
+    note: "Juridinių asmenų pelno mokestis."
+
+  # --- Verslas / juridiniai asmenys ---
+  - name: "Akcinių bendrovių įstatymas (ABĮ)"
+    doc_id: "TAIS.106080"
+    note: "AB ir UAB steigimas, valdymas."
+
+  - name: "Viešųjų įstaigų įstatymas"
+    doc_id: "5734d4f3887711ee9ee3e4a7f62b7a26"
+    note: "Nauja redakcija (2023)."
+
+  - name: "Juridinių asmenų nemokumo įstatymas (JANĮ)"
+    doc_id: "56df69a293fa11e9aab6d8dd69c6da66"
+    note: "Bankrotas ir restruktūrizavimas (2019)."
+
+  - name: "Fizinių asmenų bankroto įstatymas"
+    doc_id: "TAIS.424561"
+    note: "Fizinių asmenų nemokumas."
+
+  - name: "Viešųjų pirkimų įstatymas (VPĮ)"
+    doc_id: "TAIS.30614"
+    note: "Viešieji pirkimai."
+
+  # --- Vartotojai / duomenys / registrai ---
+  - name: "Vartotojų teisių apsaugos įstatymas"
+    doc_id: "TAIS.291519"
+    note: "Nauja redakcija (2007), vartotojų teisės, ginčų sprendimas."
+
+  - name: "Asmens duomenų teisinės apsaugos įstatymas"
+    doc_id: "bc0837f27f9511e89188e16a6495e98c"
+    note: "Nauja redakcija (2018), kartu su BDAR."
+
+  - name: "Nekilnojamojo turto registro įstatymas"
+    doc_id: "TAIS.31770"
+    note: "NT registracija."
+
+  # --- Tarnyba ---
+  - name: "Valstybės tarnybos įstatymas (VTĮ)"
+    doc_id: "TAIS.84605"
+    note: "Valstybės tarnyba."

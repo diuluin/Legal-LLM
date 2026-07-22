@@ -23,4 +23,27 @@ data/cleaned/*
 !data/cleaned/.gitkeep
 data/tokens/*
 !data/tokens/.gitkeep
+
+# Surinktas teisės aktų / ES teisės / teismų praktikos korpusas.
+# Šie duomenys perduodami atskiru archyvu (legal-llm-training-data.tar.gz),
+# NE per GitHub (per dideli ir nuolat atsinaujina). Kodas ir SFT pavyzdžiai
+# lieka repozitorijoje, kad treniravimą būtų galima atkartoti.
+data/raw/law/*
+!data/raw/law/.gitkeep
+data/raw/eu_law/*.jsonl
+data/raw/eu_law/case_law/*
+!data/raw/eu_law/case_law/.gitkeep
+data/raw/eu_law/directives/*
+!data/raw/eu_law/directives/.gitkeep
+data/raw/eu_law/regulations/*
+!data/raw/eu_law/regulations/.gitkeep
+data/raw/eu_law/treaties/*
+!data/raw/eu_law/treaties/.gitkeep
+data/raw/cases/*
+!data/raw/cases/.gitkeep
+data/raw/general/*
+!data/raw/general/.gitkeep
 .abacus.donotdelete
+
+# Duomenų archyvas (perduodamas atskirai, ne per GitHub)
+*.tar.gz
